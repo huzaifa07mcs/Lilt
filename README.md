@@ -1,44 +1,57 @@
-# Lilt · Spotify lyrics for Windows
+<div align="center">
+  <img src="assets/readme/lilt.png" width="72" height="72" alt="">
+  <h1>Lilt</h1>
+  <p><strong>Live Spotify lyrics on your Windows desktop</strong></p>
+  <p>Follow the words as they play. Click a line to hear it again.</p>
+  <a href="https://github.com/huzaifa07mcs/Lilt/releases/latest/download/Lilt-Windows.zip"><img src="assets/readme/download.svg" width="272" height="52" alt="Download Lilt for Windows (ZIP)"></a>
+  <p>Windows 10 &amp; 11 &nbsp;·&nbsp; 70 KiB ZIP &nbsp;·&nbsp; <a href="https://github.com/huzaifa07mcs/Lilt/releases/latest">Release notes</a></p>
+</div>
 
-Lilt shows album art and synchronized lyrics in a floating glass widget. Click a timed line to jump to it in Spotify. Switch to a compact player or a lyrics-only view, and read Hindi lyrics in Roman Urdu.
+![Lilt in three views on a sunset desktop. The expanded player shows artwork, timed lyrics and playback controls. The lyrics-only view and compact player sit on the right.](assets/readme/lilt-views.png)
 
-## Download and run
+## Get started
 
-1. Open **Releases** on this repository and download **Lilt-Windows.zip** from the latest release.
-2. Extract the ZIP to a folder you want to keep and double-click **Lilt.exe**.
-3. Play a track in the Spotify desktop app. If the widget is hidden, double-click its icon in the Windows notification area.
+1. **[Download Lilt-Windows.zip](https://github.com/huzaifa07mcs/Lilt/releases/latest/download/Lilt-Windows.zip)** and choose **Extract All** in File Explorer.
+2. Open the extracted folder and double-click **Lilt.exe**. Keep it in a folder you plan to use long term.
+3. Play a song in the **Spotify desktop app**. Lilt picks up the track, artwork, and playback position from Windows.
 
-Lilt targets Windows 10 version 1809 or later and Windows 11. It uses the Windows media session, .NET Framework and WPF. You can run the extracted executable directly without a Spotify developer account or a paid API key. The executable is unsigned.
+**Can’t see the widget?** Lilt hides when Spotify has no active media session. Double-click the Lilt icon in the Windows notification area to bring it back. Right-click the icon and choose **Playback preview** to try the silent examples shown above.
 
-## Use the widget
+Lilt runs on Windows 10 version 1809 or later and Windows 11. The portable executable is unsigned. You can use it without a Spotify developer account or a paid API key.
 
-Lilt follows the Spotify desktop session and hides when the session closes. Choose **Playback preview** from the tray menu to try it without playing music.
+## Choose a view
 
-- The rounded glass card starts at 340 × 420 with a 40% dark tint. Drag the header or blank space to move it and drag the edges to resize. **Lock Widget Position** fixes its geometry. Controls stay visible by default. Enable **Auto-hide controls** to fade them when the pointer leaves. Reopening Lilt turns off click-through.
-- Click a timed lyric to play from that line. The card shows the previous, current and next lines. Use arrow keys on a focused line to browse. Untimed words scroll according to playback progress; they have no individual seek points. The mouse wheel adjusts Spotify’s local Windows mixer session.
-- Click the red × to quit or the amber circle to enter the 68-pixel mini-player. Click the amber button over the artwork to expand it again. Enable **Auto-Compact When No Lyrics** to switch to the mini-player when lookup finishes without lyrics. Otherwise the empty area is blank and the card becomes shorter.
-- Use the playback buttons to go back, pause or resume, and skip. Click or drag the progress bar to seek. With the bar focused, the arrow keys seek five seconds.
-- Use **…**, right-click the widget, or right-click the tray icon for options. The menu includes **View**, **Background opacity**, **Always on top**, **Click through**, and **Start with Windows**.
-- **Lyrics only** hides the header and transport. Right-click the lyrics to change views. The tray menu remains accessible in click-through mode.
-- **Minimize to tray** or Escape hides the widget. **Quit Lilt** exits it. **Playback preview** displays two original silent timing examples without controlling Spotify.
-- **Hindi lyrics in Roman Urdu** is enabled by default. Lilt transliterates Devanagari locally and keeps the source timestamps. Turn this off in the **…** menu to see the original script.
-- At 0% the background is clear. At intermediate settings Windows 11 clips native blur to the rounded card. Windows 10 and systems where the backdrop is unavailable use transparent tint alone. At 100% the album-tinted background is opaque.
+| View | What you see | How to open it |
+| --- | --- | --- |
+| **Expanded** | Album art, three lyric lines, a seek bar, and playback controls | Open Lilt or choose **… → View → Expanded** |
+| **Compact** | Artwork, the current line or song title, and play/pause | Click the amber button. Click it again over the artwork to expand. |
+| **Lyrics only** | The current lyric with the previous and next lines | Choose **… → View → Lyrics only** |
 
-## Lyrics and privacy
+### Playback and shortcuts
 
-Online lookup sends the song title and artist to the providers below. LRCLIB can also receive the album and duration. Hindi transliteration runs locally. You can turn online lookup off in the **…** menu and use your own LRC files.
+- **Replay a line.** Click any timed lyric to start there, even when paused. Focus a line and use the arrow keys to browse.
+- **Seek or adjust volume.** Drag the progress bar, or focus it and use the left and right arrows to move five seconds. Scroll over the widget to adjust Spotify’s volume in the Windows mixer.
+- **Place the widget.** Drag the header or blank space to move it. Drag an edge to resize it. Open **…** to lock its position, keep it on top, or change the background opacity.
+- **Hide or quit.** Press **Esc** to minimize to the tray. Click the red **×** to quit. Reopening Lilt restores mouse input after click-through.
 
-Lilt checks your lyric library when Spotify changes tracks. For online searches it cleans soundtrack, official-audio, feature and remaster tags, then tries LRCLIB exact lookup and fuzzy search with duration matching. Unison supplies secondary synced lyrics. If only plain lyrics are available Lilt displays those, querying Lyrics.ovh when the earlier sources have no words. Online lookup is enabled by default. Switch off **… → Fetch synced lyrics online** for local-only playback.
+## Read Hindi lyrics in Roman Urdu
 
-LRCLIB offers a free, keyless public API with community-contributed lyrics. Coverage varies by recording. Lilt checks track identity and timing, keeps recent results in memory, and retries temporary network failures. A new track cancels the previous request. [LRCLIB API documentation](https://lrclib.net/docs)
+Lilt converts Hindi written in Devanagari to Roman Urdu on your device. The pronunciation is approximate, and every line keeps its original timestamp. Turn off **… → Hindi lyrics in Roman Urdu** to see the original script.
 
-Unison allows personal projects to read its community catalog without a key. Lilt verifies the recording using the available artist, title, duration and album metadata, reads line or word timestamps, and shows links to the song and its contributor below the lyrics. [Unison API and attribution terms](https://github.com/better-lyrics/unison#attribution)
+![The same timed Hindi lyric in the original Devanagari script on the left and Roman Urdu on the right. Urdu and Punjabi lines keep their original scripts.](assets/readme/lilt-roman.png)
 
-To supply your own lyrics, choose **… → Import LRC…** and select a timestamped file you created or have permission to use. Lilt associates the file with the displayed artist and title and reuses it offline.
+## Options and troubleshooting
 
-Alternatively, choose **Open lyrics folder** and place a file named `Artist - Title.lrc` there. Replace Windows-invalid filename characters with underscores. Imported files take precedence. Lilt detects edits to the library automatically.
+<details>
+<summary><strong>Lyrics are missing or scroll without timestamps</strong></summary>
 
-Use UTF-8, or UTF-16 with a byte-order mark. Timestamps, repeated timestamps, millisecond offsets, and simultaneous translations are supported. Example with original text:
+Lilt checks local LRC files first. For online lookup it removes common release tags from track metadata, checks LRCLIB for an exact match, searches for a close duration match, then tries Unison. When only plain lyrics are available, Lilt scrolls them in proportion to playback. Those lines have no individual seek points.
+
+Availability and timing vary by recording. If no words are available, the lyric area stays blank. Enable **Auto-Compact When No Lyrics** to switch to the mini-player instead.
+
+To add your own timed lyrics, choose **… → Import LRC…** and select a file you created or have permission to use. Lilt associates it with the current song and reuses it offline. You can also choose **Open lyrics folder** and add a file named `Artist - Title.lrc`. Replace characters that Windows disallows in filenames with underscores.
+
+Use UTF-8 or UTF-16 with a byte-order mark. Repeated timestamps, millisecond offsets, and simultaneous translations are supported.
 
 ```text
 [00:00.00]The sky unfolds
@@ -48,35 +61,74 @@ Use UTF-8, or UTF-16 with a byte-order mark. Timestamps, repeated timestamps, mi
 [00:12.00]ਵਿਹੜੇ ਵਿੱਚ ਚਾਨਣ ਹੈ
 ```
 
-Timing follows the position Spotify publishes to Windows. Playback controls reflect the capabilities Spotify exposes for the current item.
+</details>
 
-## Build and run
+<details>
+<summary><strong>Appearance, startup, and removal</strong></summary>
 
-From a 64-bit Windows PowerShell prompt in the project folder:
+Controls stay visible by default. Turn on **Auto-hide controls** to fade them when the pointer leaves. The background ranges from clear at 0% to opaque at 100%. On supported Windows 11 systems, intermediate settings add native blur. Windows 10 and Battery Saver use translucent tint.
+
+Enable **Start with Windows** from the tray menu to launch Lilt when you sign in. This adds a `Lilt Widget` entry to the current user’s Windows Run key.
+
+To uninstall, disable startup, quit Lilt, and remove its executable and shortcut. Settings and imported lyrics live in `%LOCALAPPDATA%\Lilt Widget`. Keep the `Lyrics` subfolder if you want to save your imported files.
+
+</details>
+
+<details>
+<summary><strong>Online services and privacy</strong></summary>
+
+Online lyrics are enabled by default. Lilt sends the track title and artist to the providers it queries. LRCLIB can also receive album and duration. Lilt caches recent results in memory. Turn off **… → Fetch synced lyrics online** for local-only lyrics.
+
+- [LRCLIB](https://lrclib.net/docs) provides community-contributed timed and plain lyrics.
+- [Unison](https://github.com/better-lyrics/unison#attribution) supplies additional matches. Lilt links to the song and its contributor when displaying a Unison result.
+- [Lyrics.ovh](https://lyrics.ovh/) is a fallback for plain lyrics.
+
+</details>
+
+## For developers
+
+Lilt uses C#, WPF, and Windows Global System Media Transport Controls. The build uses the .NET Framework compiler and Windows metadata already on a supported 64-bit Windows machine. The UI and icon are embedded in the executable.
+
+<details>
+<summary><strong>Build, install, and package</strong></summary>
+
+From a 64-bit Windows PowerShell prompt in the project folder, run
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\build.ps1
 .\dist\Lilt.exe
 ```
 
-The build uses the installed .NET Framework C# compiler, WPF assemblies, and Windows WinMD metadata. The icon and UI are embedded in the executable. No package restore is required. To install the per-user executable and create the desktop shortcut:
+To install a per-user copy under `%LOCALAPPDATA%\Lilt Widget` and create a desktop shortcut, run
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\install.ps1 -Launch
 ```
 
-Run `powershell -ExecutionPolicy Bypass -File .\build.ps1 -Package` to create `dist\Lilt-Windows.zip` with the executable and license.
+To create `dist\Lilt-Windows.zip` containing the executable and license, run
 
-Settings and imported lyrics live under `%LOCALAPPDATA%\Lilt Widget`. The optional install script also puts the executable there. Enabling **Start with Windows** adds the named value `Lilt Widget` under the current user's Windows Run key. To uninstall, disable startup, quit Lilt, and remove its shortcut and application files. Keep the Lyrics subfolder if you want to retain imported files.
+```powershell
+powershell -ExecutionPolicy Bypass -File .\build.ps1 -Package
+```
 
-## Verification
+</details>
 
-Build the test programs with `build.ps1 -Tests`. Run `dist\Lilt.Tests.exe` in an unlocked interactive Windows desktop session. It creates temporary test windows, measures actual desktop blur, exercises the tray and controls, and publishes a temporary Windows media session to test transport and lyric events. It writes a cropped widget image to `verification-output\widget.png`.
+<details>
+<summary><strong>Run the Windows verification suite</strong></summary>
 
-With Spotify open, `dist\Lilt.LiveTest.exe` reports its published session. Adding `--exercise` briefly pauses, seeks, and resumes the current song, uses a temporary timing file if needed, and requests restoration of the original position and play state. Run this interactive check when you intend to interrupt playback.
+```powershell
+powershell -ExecutionPolicy Bypass -File .\build.ps1 -Tests
+.\dist\Lilt.Tests.exe
+```
 
-Run `dist\Lilt.LiveTest.exe --fallback` to test the two live catalogs for “Toot Gaya” and verify a positive Unison result on a reference recording. This test uses track metadata and leaves playback running.
+Use an unlocked Windows desktop. The suite opens temporary test windows, measures the backdrop, exercises the tray and controls, and publishes a temporary media session to test transport and lyric events. It writes a cropped preview to `verification-output\widget.png`.
+
+With Spotify open, `dist\Lilt.LiveTest.exe` reports its media session. The optional `--exercise` test briefly pauses, seeks, and resumes the current song. It uses a temporary timing file if needed and requests restoration of the original position and playback state.
+
+Run `dist\Lilt.LiveTest.exe --fallback` to check live lyric catalogs for “Toot Gaya” and verify a positive Unison result on a reference recording.
+
+</details>
 
 ## License
 
-Lilt is an independent project distributed under the [MIT License](LICENSE). Music, album artwork, and lyrics belong to their respective rights holders. Spotify and the lyric providers are independent services with their own terms.
+Lilt is an independent project released under the [MIT License](LICENSE). Music, artwork, and lyrics belong to their respective rights holders.
