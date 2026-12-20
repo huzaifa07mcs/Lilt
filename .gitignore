@@ -1,0 +1,6 @@
+dist/
+verification-output/
+*.lrc
+settings.xml
+.env
+.env.*

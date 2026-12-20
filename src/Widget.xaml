@@ -1,0 +1,128 @@
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Background="#00000000">
+  <Grid.Resources>
+    <Style TargetType="TextBlock">
+      <Setter Property="Foreground" Value="White"/>
+      <Setter Property="FontFamily" Value="Segoe UI Variable Text, Segoe UI, Nirmala UI, Global User Interface"/>
+      <Setter Property="Effect"><Setter.Value><DropShadowEffect Color="#351D35" BlurRadius="4" ShadowDepth="1" Opacity="0.48"/></Setter.Value></Setter>
+    </Style>
+    <Style TargetType="Button">
+      <Setter Property="Foreground" Value="White"/><Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Width" Value="35"/><Setter Property="Height" Value="30"/>
+      <Setter Property="Cursor" Value="Hand"/><Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+        <Border x:Name="surface" Background="{TemplateBinding Background}" CornerRadius="9">
+          <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        </Border>
+        <ControlTemplate.Triggers>
+          <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="surface" Property="Background" Value="#32FFFFFF"/></Trigger>
+          <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="surface" Property="Background" Value="#32FFFFFF"/></Trigger>
+          <Trigger Property="IsPressed" Value="True"><Setter TargetName="surface" Property="Background" Value="#56FFFFFF"/></Trigger>
+          <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.38"/></Trigger>
+        </ControlTemplate.Triggers>
+      </ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style x:Key="LyricButton" TargetType="Button">
+      <Setter Property="Cursor" Value="Hand"/><Setter Property="Template"><Setter.Value>
+        <ControlTemplate TargetType="Button"><Border x:Name="hit" CornerRadius="7" Background="Transparent" Padding="4,1">
+          <ContentPresenter/></Border><ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="hit" Property="Background" Value="#19FFFFFF"/></Trigger>
+            <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="hit" Property="Background" Value="#30FFFFFF"/></Trigger>
+          </ControlTemplate.Triggers></ControlTemplate>
+      </Setter.Value></Setter>
+    </Style>
+    <Style TargetType="Slider" x:Key="TimelineStyle"><Setter Property="Template"><Setter.Value>
+      <ControlTemplate TargetType="Slider"><Grid Height="24" Background="Transparent">
+        <Border Height="3" Background="#45FFFFFF" CornerRadius="2" VerticalAlignment="Center"/>
+        <Track x:Name="PART_Track" VerticalAlignment="Center">
+          <Track.DecreaseRepeatButton><RepeatButton Command="Slider.DecreaseLarge" Focusable="False">
+            <RepeatButton.Template><ControlTemplate TargetType="RepeatButton"><Border Height="3" CornerRadius="2" Background="{DynamicResource Accent}"/></ControlTemplate></RepeatButton.Template>
+          </RepeatButton></Track.DecreaseRepeatButton>
+          <Track.Thumb><Thumb Width="9" Height="14"><Thumb.Template><ControlTemplate TargetType="Thumb"><Ellipse Width="8" Height="8" Fill="White"/></ControlTemplate></Thumb.Template></Thumb></Track.Thumb>
+          <Track.IncreaseRepeatButton><RepeatButton Command="Slider.IncreaseLarge" Focusable="False" Opacity="0"/></Track.IncreaseRepeatButton>
+        </Track>
+      </Grid></ControlTemplate></Setter.Value></Setter>
+    </Style>
+  </Grid.Resources>
+  <Border x:Name="Glass" CornerRadius="22" BorderBrush="#29FFFFFF" BorderThickness="1"/>
+  <Border x:Name="Glow" CornerRadius="22" IsHitTestVisible="False"/>
+    <Grid x:Name="Interior">
+      <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+      <Grid x:Name="Chrome" Height="25">
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+        <Button x:Name="CloseWidget" Width="24" Height="24" ToolTip="Close Lilt" AutomationProperties.Name="Close Lilt">
+          <Button.Template><ControlTemplate TargetType="Button">
+            <Grid Background="Transparent"><Ellipse Width="14" Height="14" Fill="#FF776D" Stroke="#93524E" StrokeThickness="0.6"/>
+              <Path x:Name="cross" Width="6" Height="6" Stretch="Fill" Data="M0,0 L6,6 M6,0 L0,6" Stroke="#682C28" StrokeThickness="1.35" IsHitTestVisible="False"/>
+            </Grid><ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="cross" Property="Stroke" Value="#371614"/></Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="cross" Property="StrokeThickness" Value="2"/></Trigger>
+            </ControlTemplate.Triggers></ControlTemplate></Button.Template>
+        </Button>
+        <Button x:Name="Minimize" Width="24" Height="24" ToolTip="Toggle mini-player" AutomationProperties.Name="Toggle mini-player">
+          <Button.Template><ControlTemplate TargetType="Button">
+            <Grid Background="Transparent"><Ellipse Width="13" Height="13" Fill="#FFBE45" Stroke="#805C30" StrokeThickness="0.6"/>
+              <Border x:Name="dash" Width="7" Height="1.5" CornerRadius="1" Background="#66501F" Opacity="0"/>
+            </Grid><ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="dash" Property="Opacity" Value="1"/></Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="dash" Property="Opacity" Value="1"/></Trigger>
+            </ControlTemplate.Triggers></ControlTemplate></Button.Template>
+        </Button>
+        </StackPanel>
+        <Button x:Name="More" HorizontalAlignment="Right" Width="27" Height="24" Content="&#xE712;" ToolTip="Widget options" AutomationProperties.Name="Widget options"/>
+      </Grid>
+      <Grid x:Name="Header" Grid.Row="1">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+        <Border x:Name="Cover" Width="55" Height="55" CornerRadius="10" Background="#35FFFFFF">
+          <Grid><TextBlock x:Name="Note" Text="&#xE8D6;" FontFamily="Segoe MDL2 Assets" FontSize="22" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            <Border x:Name="Artwork" CornerRadius="10"/></Grid>
+        </Border>
+        <StackPanel Grid.Column="1" Margin="12,0,3,0" VerticalAlignment="Center">
+          <Canvas x:Name="TitleViewport" Height="28" ClipToBounds="True"><TextBlock x:Name="TitleLine" FontWeight="SemiBold" FontSize="18"><TextBlock.RenderTransform><TranslateTransform/></TextBlock.RenderTransform></TextBlock></Canvas>
+          <TextBlock x:Name="ArtistLine" Margin="0,2,0,0" FontSize="13" Opacity="0.8" TextTrimming="CharacterEllipsis"/>
+        </StackPanel>
+      </Grid>
+      <Grid x:Name="LyricArea" Grid.Row="2" Margin="0,6,0,4" ClipToBounds="True">
+        <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <Canvas x:Name="Lines" ClipToBounds="True" Background="Transparent" Focusable="True">
+          <Canvas.OpacityMask><LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#00FFFFFF" Offset="0"/><GradientStop Color="White" Offset="0.09"/>
+            <GradientStop Color="White" Offset="0.89"/><GradientStop Color="#00FFFFFF" Offset="1"/>
+          </LinearGradientBrush></Canvas.OpacityMask>
+        </Canvas>
+        <DockPanel x:Name="PlainPanel" Visibility="Collapsed">
+          <TextBlock DockPanel.Dock="Top" Text="Lyrics · untimed" FontSize="11" Opacity="0.8" Margin="2,2,0,5"/>
+          <ScrollViewer x:Name="PlainScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <TextBlock x:Name="PlainWords" FontSize="21" TextWrapping="Wrap" Margin="2,0,6,0"/>
+          </ScrollViewer>
+        </DockPanel>
+        <TextBlock x:Name="LyricCredit" Grid.Row="1" Margin="0,4,0,0" FontSize="11" TextWrapping="Wrap" Visibility="Collapsed"/>
+      </Grid>
+      <StackPanel x:Name="Transport" Grid.Row="3">
+        <Slider x:Name="Seek" IsMoveToPointEnabled="True" Minimum="0" Maximum="1" Style="{StaticResource TimelineStyle}" AutomationProperties.Name="Playback position"/>
+        <Grid x:Name="PlaybackControls">
+          <TextBlock x:Name="Elapsed" FontSize="11" Opacity="0.75" VerticalAlignment="Center"/>
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+            <Button x:Name="Previous" Content="&#xE892;" ToolTip="Previous track" AutomationProperties.Name="Previous track"/>
+            <Button x:Name="Play" FontSize="16" ToolTip="Play or pause" AutomationProperties.Name="Play or pause"/>
+            <Button x:Name="Next" Content="&#xE893;" ToolTip="Next track" AutomationProperties.Name="Next track"/>
+          </StackPanel>
+          <TextBlock x:Name="Total" FontSize="11" Opacity="0.75" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+        </Grid>
+      </StackPanel>
+    </Grid>
+    <Grid x:Name="Mini" Visibility="Collapsed" Margin="14,4">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="48"/><ColumnDefinition/><ColumnDefinition Width="36"/></Grid.ColumnDefinitions>
+      <Border x:Name="MiniCover" Width="42" Height="42" CornerRadius="10" Background="#30FFFFFF"/>
+      <Button x:Name="ExpandMini" Width="34" Height="34" ToolTip="Expand widget" AutomationProperties.Name="Expand widget">
+        <Button.Template><ControlTemplate TargetType="Button"><Grid Background="Transparent"><Ellipse Width="16" Height="16" Fill="#FFBE45"/><Path Data="M0,3 L7,3 M3.5,0 L3.5,6" Stroke="#684D1C" HorizontalAlignment="Center" VerticalAlignment="Center"/></Grid></ControlTemplate></Button.Template>
+      </Button>
+      <StackPanel Grid.Column="1" Margin="8,0" VerticalAlignment="Center">
+        <Button x:Name="MiniSeek" Style="{StaticResource LyricButton}" ToolTip="Play from this line"><TextBlock x:Name="MiniLine" FontWeight="SemiBold" FontSize="15" TextTrimming="CharacterEllipsis"/></Button>
+        <TextBlock x:Name="MiniCredit" FontSize="10" TextTrimming="CharacterEllipsis" Visibility="Collapsed"/>
+      </StackPanel>
+      <Button x:Name="MiniPlay" Grid.Column="2" FontSize="16" AutomationProperties.Name="Play or pause" ToolTip="Play or pause"/>
+    </Grid>
+    <Border x:Name="VolumePill" HorizontalAlignment="Center" VerticalAlignment="Center" CornerRadius="15" Padding="12,5" Background="#DC24242B" IsHitTestVisible="False" Visibility="Collapsed">
+      <TextBlock x:Name="VolumeText" FontSize="12" FontWeight="SemiBold"/>
+    </Border>
+</Grid>
