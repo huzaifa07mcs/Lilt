@@ -232,17 +232,27 @@ namespace Lilt {
                 modified=true;
                 if(wasPlaying && !await media.Command("toggle",0)) throw new Exception("Pause declined");
                 if(!await Until(()=>!media.Clock.Playing)) throw new Exception("Pause did not propagate");
+                var ui=(Grid)widget.Content;
+                var bar=(Slider)ui.FindName("Seek");
+                // Bypass Lilt's own command confirmation to simulate a seek from another app.
+                foreach(double target in new[]{10.5,2.25}) {
+                    var timer=Stopwatch.StartNew();
+                    if(!await s.TryChangePlaybackPositionAsync(TimeSpan.FromSeconds(target).Ticks))
+                        throw new Exception("External seek declined");
+                    if(!await Until(()=>!media.Clock.Playing && Math.Abs(media.Clock.Position-target)<.25 &&
+                        Math.Abs(bar.Value-target)<.25 && widget.ActiveCue==Lyrics.At(cues,target),1500))
+                        throw new Exception("Paused external seek did not update the bar and lyric");
+                    Console.WriteLine("PASS paused external seek to {0:F2}s in {1} ms",target,timer.ElapsedMilliseconds);
+                }
                 if(!await media.Command("seek",5.2)) throw new Exception("Seek declined");
                 if(!await Until(()=>Math.Abs(media.Clock.Position-5.2)<1 && widget.ActiveCue==Lyrics.At(cues,media.Clock.Position))) throw new Exception("Real Spotify seek/cue did not converge");
                 double frozen=media.Clock.Position; await Task.Delay(550);
                 if(Math.Abs(media.Clock.Position-frozen)>.25) throw new Exception("Pause drift");
                 Console.WriteLine("PASS real Spotify seek and paused lyric position");
-                var ui=(Grid)widget.Content;
                 var rows=((Canvas)ui.FindName("Lines")).Children.OfType<Button>().Where(b=>b.IsEnabled).ToList();
                 var line=rows.FirstOrDefault(b=>((Cue)b.Tag).Seconds>5.3) ?? rows.First();
                 var start=((Cue)line.Tag).Seconds;
                 line.RaiseEvent(new RoutedEventArgs(Button.ClickEvent,line));
-                var bar=(Slider)ui.FindName("Seek");
                 if(!await Until(()=>media.Clock.Playing && Math.Abs(media.Clock.Position-start)<2 &&
                     Math.Abs(bar.Value-media.Clock.Position)<0.5 && widget.ActiveCue==Lyrics.At(cues,media.Clock.Position)))
                     throw new Exception("Lyric click, Spotify playback and progress bar did not converge.");

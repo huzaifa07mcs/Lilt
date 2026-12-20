@@ -8,7 +8,7 @@ using Windows.UI.Composition;
 using Windows.UI.Composition.Desktop;
 
 namespace Lilt {
-    internal static class Glass {
+    internal static partial class Glass {
         const int GwlStyle=-16, GwlExStyle=-20;
         const int WsBorder=0x800000, WsDlgFrame=0x400000, WsThickFrame=0x40000;
         const int ExFrameEdges=0x0001 | 0x0100 | 0x0200 | 0x20000;
@@ -51,14 +51,18 @@ namespace Lilt {
             readonly IntPtr widget;
             readonly System.Windows.Threading.Dispatcher dispatcher=System.Windows.Threading.Dispatcher.CurrentDispatcher;
             UISettings settings;
-            double currentTint;
+            readonly System.Windows.Controls.Border frost;
+            readonly Action repaint;
+            LocalBlur local;
             IntPtr host;
             Compositor compositor;
             DesktopWindowTarget target;
             SpriteVisual visual;
             CompositionRoundedRectangleGeometry geometry;
-            public Backdrop(IntPtr hwnd) {
+            public Backdrop(IntPtr hwnd,System.Windows.Controls.Border frost,Action repaint) {
                 widget=hwnd;
+                this.frost=frost;
+                this.repaint=repaint;
                 // Earlier Windows versions use the transparent WPF card alone.
                 if(Environment.OSVersion.Version.Build<22000) return;
                 try {
@@ -101,6 +105,7 @@ namespace Lilt {
             }
             public void Sync() {
                 if(visual==null) return;
+                if(local!=null) local.Sync();
                 RectPixels rect;
                 if(!visual.IsVisible || !IsWindowVisible(widget) || IsIconic(widget) || !GetWindowRect(widget,out rect)) {
                     ShowWindow(host,0);
@@ -123,18 +128,21 @@ namespace Lilt {
                 return true;
             }
             void EffectsChanged(object sender,object args) {
-                if(!dispatcher.HasShutdownStarted) dispatcher.BeginInvoke(new Action(delegate { Apply(currentTint); }));
+                if(!dispatcher.HasShutdownStarted) dispatcher.BeginInvoke(new Action(delegate { if(settings!=null) repaint(); }));
             }
             public string Apply(double tint) {
-                currentTint=tint;
                 if(visual==null) return "Tint only";
-                // A disabled host backdrop can render black instead of sampling the desktop.
-                visual.IsVisible=tint>0 && tint<100 && !SystemParameters.HighContrast &&
-                    settings.AdvancedEffectsEnabled && PowerManager.EnergySaverStatus!=EnergySaverStatus.On;
+                bool enabled=tint>0 && tint<100 && !SystemParameters.HighContrast && settings.AdvancedEffectsEnabled;
+                // The Windows host brush can return solid black in Battery Saver.
+                bool useLocal=enabled && PowerManager.EnergySaverStatus==EnergySaverStatus.On;
+                visual.IsVisible=enabled && !useLocal;
+                if(!useLocal && local!=null) { local.Dispose(); local=null; }
+                if(useLocal && local==null) local=LocalBlur.Create(widget,frost);
                 Sync();
-                return visual.IsVisible ? "Windows blur" : "Tint only";
+                return visual.IsVisible ? "Windows blur" : local!=null ? "Local blur" : "Tint only";
             }
             public void Dispose() {
+                if(local!=null) { local.Dispose(); local=null; }
                 if(settings!=null) {
                     settings.AdvancedEffectsEnabledChanged-=EffectsChanged;
                     PowerManager.EnergySaverStatusChanged-=EffectsChanged;

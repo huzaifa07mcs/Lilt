@@ -117,6 +117,7 @@ namespace Lilt {
                 var a=await Sample(under,Brushes.CornflowerBlue,point); var b=await Sample(under,Brushes.OrangeRed,point);
                 Console.WriteLine("Backdrop: "+w.EffectName+"; sampled pixels "+a+" / "+b);
                 Check(Distance(a,b)>30,"desktop colors transmit through the glass at 42%");
+                Check(a.B>a.R && b.R>b.B,"blue and orange backgrounds retain their color channels");
                 w.SetTint(22);
                 var lightA=await Sample(under,Brushes.CornflowerBlue,point); var lightB=await Sample(under,Brushes.OrangeRed,point);
                 Check(Distance(lightA,lightB)>Distance(a,b),"22% tint transmits more background color than 42%");
@@ -130,8 +131,12 @@ namespace Lilt {
                 int clear=EdgeContrast(edge);
                 w.SetTint(42); await Task.Delay(550); int frosted=EdgeContrast(edge);
                 Console.WriteLine("Edge contrast, clear / frosted: "+clear+" / "+frosted);
-                bool nativeBlur=w.EffectName=="Windows blur";
-                if(nativeBlur) Check(clear>500 && frosted<clear*.30,"native blur softens a sharp desktop edge beyond tint alone");
+                bool blurred=w.EffectName=="Windows blur" || w.EffectName=="Local blur";
+                if(Environment.OSVersion.Version.Build>=22000 && !SystemParameters.HighContrast &&
+                   new Windows.UI.ViewManagement.UISettings().AdvancedEffectsEnabled &&
+                   Windows.System.Power.PowerManager.EnergySaverStatus==Windows.System.Power.EnergySaverStatus.On)
+                    Check(blurred,"Battery Saver keeps blur when Windows transparency is enabled");
+                if(blurred) Check(clear>500 && frosted<clear*.30,"blur softens a sharp desktop edge beyond tint alone");
                 else Check(clear>500 && frosted>clear*.35 && frosted<clear*.75,"tint fallback keeps the desktop visible when effects are unavailable");
                 w.Left+=50; await Task.Delay(300);
                 Check(EdgeContrast(edge)==clear,"moving the widget clears the old blur");

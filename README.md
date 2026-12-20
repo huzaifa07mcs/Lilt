@@ -4,7 +4,7 @@
   <p><strong>Live Spotify lyrics on your Windows desktop</strong></p>
   <p>Follow the words as they play. Click a line to hear it again.</p>
   <a href="https://github.com/huzaifa07mcs/Lilt/releases/latest/download/Lilt-Windows.zip"><img src="assets/readme/download.svg" width="272" height="52" alt="Download Lilt for Windows (ZIP)"></a>
-  <p>Windows 10 &amp; 11 &nbsp;·&nbsp; 70 KiB ZIP &nbsp;·&nbsp; <a href="https://github.com/huzaifa07mcs/Lilt/releases/latest">Release notes</a></p>
+  <p>Windows 10 &amp; 11 &nbsp;·&nbsp; 73 KiB ZIP &nbsp;·&nbsp; <a href="https://github.com/huzaifa07mcs/Lilt/releases/latest">Release notes</a></p>
 </div>
 
 ![Lilt in three views on a sunset desktop. The expanded player shows artwork, timed lyrics and playback controls. The lyrics-only view and compact player sit on the right.](assets/readme/lilt-views.png)
@@ -66,7 +66,7 @@ Use UTF-8 or UTF-16 with a byte-order mark. Repeated timestamps, millisecond off
 <details>
 <summary><strong>Appearance, startup, and removal</strong></summary>
 
-Controls stay visible by default. Turn on **Auto-hide controls** to fade them when the pointer leaves. The background ranges from clear at 0% to opaque at 100%. On supported Windows 11 systems, intermediate settings add native blur. Windows 10 and Battery Saver use translucent tint.
+Controls stay visible by default. Turn on **Auto-hide controls** to fade them when the pointer leaves. The background ranges from clear at 0% to opaque at 100%. On supported Windows 11 systems, intermediate settings use native blur. When Battery Saver disables the Windows backdrop, Lilt uses a local blur on supported 64-bit systems. Windows 10 and systems without the required effects use a translucent tint.
 
 Enable **Start with Windows** from the tray menu to launch Lilt when you sign in. This adds a `Lilt Widget` entry to the current user’s Windows Run key.
 
@@ -76,6 +76,8 @@ To uninstall, disable startup, quit Lilt, and remove its executable and shortcut
 
 <details>
 <summary><strong>Online services and privacy</strong></summary>
+
+For Battery Saver blur, Lilt uses Windows Magnification to sample the area behind the visible widget four times per second. It reduces and blurs those pixels in memory. Lilt never saves or uploads them. Hiding the widget or setting opacity to 0% or 100% stops sampling.
 
 Online lyrics are enabled by default. Lilt sends the track title and artist to the providers it queries. LRCLIB can also receive album and duration. Lilt caches recent results in memory. Turn off **… → Fetch synced lyrics online** for local-only lyrics.
 

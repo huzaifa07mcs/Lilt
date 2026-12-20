@@ -50,7 +50,7 @@ namespace Lilt {
         readonly Func<string, bool> accepts;
         Manager manager;
         Session session;
-        bool disposed, connecting, metadataRunning, metadataPending;
+        bool disposed, connecting, metadataRunning, metadataPending, checkingPause;
         int commandVersion;
         readonly DispatcherTimer retry;
         public Track Track = new Track();
@@ -166,15 +166,31 @@ namespace Lilt {
                 if (metadataPending && !disposed) { metadataPending = false; Metadata(); }
             }
         }
-        // Spotify sometimes updates the system timeline several seconds before its
-        // existing session object. Read a fresh snapshot for the latest command.
+        // Spotify may change the paused position without notifying the old session.
+        // Read a fresh snapshot and discard it if the track or command has changed.
+        async Task<Session> Snapshot(Session source, Timeline clock, int version) {
+            var snapshot=await Manager.RequestAsync();
+            if(disposed || version!=commandVersion || source!=session || clock!=Clock) return null;
+            return snapshot.GetSessions().FirstOrDefault(s=>s.SourceAppUserModelId==source.SourceAppUserModelId);
+        }
+        internal async void CheckPausedPosition() {
+            if(disposed || checkingPause || session==null || Clock.Playing || !CanSeek) return;
+            checkingPause=true;
+            try {
+                var fresh=await Snapshot(session,Clock,commandVersion);
+                if(fresh==null || Clock.Playing) return;
+                // Don't wake the renderer when there is no movement.
+                if(Math.Abs(fresh.GetTimelineProperties().Position.TotalSeconds-Clock.Position)>.001 ||
+                   fresh.GetPlaybackInfo().PlaybackStatus==GlobalSystemMediaTransportControlsSessionPlaybackStatus.Playing)
+                    Timing(fresh);
+            } catch(Exception e) { Trace.WriteLine(e); }
+            finally { checkingPause=false; }
+        }
         async Task ConfirmCommand(Session source,int version,string name,double seconds,Timeline clock,bool wasPlaying) {
             foreach(int delay in new[]{150,350,700}) {
                 await Task.Delay(delay);
                 if(disposed || version!=commandVersion || source!=session || clock!=Clock) return;
-                var snapshot=await Manager.RequestAsync();
-                if(disposed || version!=commandVersion || source!=session || clock!=Clock) return;
-                var fresh=snapshot.GetSessions().FirstOrDefault(s=>s.SourceAppUserModelId==source.SourceAppUserModelId);
+                var fresh=await Snapshot(source,clock,version);
                 if(fresh==null) return;
                 Timing(fresh);
                 if(name=="toggle" ? Clock.Playing!=wasPlaying :

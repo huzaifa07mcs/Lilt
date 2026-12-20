@@ -24,7 +24,7 @@ namespace Lilt {
         readonly Playback media;
         readonly Grid root;
         readonly LyricView lyricView;
-        readonly DispatcherTimer tick, save, reload;
+        readonly DispatcherTimer tick, save, reload, pausedSeek;
         readonly bool testing;
         Forms.NotifyIcon tray;
         Forms.ContextMenuStrip menu;
@@ -81,6 +81,7 @@ namespace Lilt {
             media = source ?? new Playback(Dispatcher,Playback.IsSpotify);
             media.Changed += Refresh;
             tick = Timer(100, RenderTime);
+            pausedSeek = Timer(350, media.CheckPausedPosition);
             volumeTimer=Timer(900,delegate { volumeTimer.Stop(); Get<Border>("VolumePill").Visibility=Visibility.Collapsed; });
             save = Timer(500, delegate { save.Stop(); Save(); });
             reload = Timer(220, delegate { reload.Stop(); if (!preview) { LoadLyrics(); RenderTime(); } });
@@ -91,7 +92,7 @@ namespace Lilt {
                 var windowSource=HwndSource.FromHwnd(handle);
                 windowSource.CompositionTarget.BackgroundColor=Color.FromArgb(0,0,0,0);
                 Glass.ConfigureFrame(handle);
-                backdrop=new Glass.Backdrop(handle);
+                backdrop=new Glass.Backdrop(handle,Get<Border>("Frost"),PaintGlass);
                 ShapeWindow();
                 Glass.PassThrough(handle,passThrough);
                 windowSource.AddHook(delegate(IntPtr hwnd,int msg,IntPtr wp,IntPtr lp,ref bool handled) {
@@ -107,7 +108,7 @@ namespace Lilt {
             StateChanged += delegate { if (WindowState == WindowState.Minimized) ToTray(); };
             Closing += delegate(object s,System.ComponentModel.CancelEventArgs e) { if (!exiting) { e.Cancel=true; ToTray(); } };
             Closed += delegate { if(backdrop!=null) backdrop.Dispose();
-                tick.Stop(); save.Stop(); reload.Stop(); volumeTimer.Stop(); media.Dispose(); if (watcher!=null) watcher.Dispose();
+                tick.Stop(); pausedSeek.Stop(); save.Stop(); reload.Stop(); volumeTimer.Stop(); media.Dispose(); if (watcher!=null) watcher.Dispose();
                 if (tray!=null) { tray.Visible=false; tray.Dispose(); } if (menu!=null) menu.Dispose(); };
             WireInput();
             if (!test) SetupTray();
@@ -453,7 +454,11 @@ namespace Lilt {
             lyricView.SetSeekEnabled(preview || media.CanSeek && Clock.Duration>0);
             UpdateTimer(); RenderTime();
         }
-        void UpdateTimer() { if(tick==null) return; if(IsVisible && Clock.Playing) tick.Start(); else tick.Stop(); }
+        void UpdateTimer() {
+            if(tick==null) return;
+            tick.IsEnabled=IsVisible && Clock.Playing;
+            pausedSeek.IsEnabled=IsVisible && !preview && media.HasSession && media.CanSeek && !Clock.Playing;
+        }
         static string TimeLabel(double s) { var t=TimeSpan.FromSeconds(Math.Max(0,s)); return ((int)t.TotalMinutes)+":"+t.Seconds.ToString("00"); }
         void RenderTime() {
             var clock=Clock; double pos=clock.Position;

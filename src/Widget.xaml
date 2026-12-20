@@ -43,6 +43,7 @@
       </Grid></ControlTemplate></Setter.Value></Setter>
     </Style>
   </Grid.Resources>
+  <Border x:Name="Frost" IsHitTestVisible="False"/>
   <Border x:Name="Glass" CornerRadius="22" BorderBrush="#29FFFFFF" BorderThickness="1"/>
   <Border x:Name="Glow" CornerRadius="22" IsHitTestVisible="False"/>
     <Grid x:Name="Interior">
